@@ -1,0 +1,29 @@
+{
+  "name": "-",
+  "version": "0.0.1",
+  "description": "**EduFlex** es una plataforma desarrollada para la asignatura **BDY1103**. Integra una arquitectura en 3NF en **Oracle Cloud Autonomous Database**, capa de servicios REST mediante **Oracle ORDS**, triggers de auditoría en tiempo real e interfaz web responsiva.",
+  "private": true,
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "webpack serve --open --config webpack.config.dev.js",
+    "build": "webpack --config webpack.config.prod.js"
+  },
+  "devDependencies": {
+    "copy-webpack-plugin": "^11.0.0",
+    "html-webpack-plugin": "^5.6.0",
+    "webpack": "^5.91.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.0.4",
+    "webpack-merge": "^5.10.0"
+  },
+  "main": "server_mongo.js",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mongodb": "^7.9.1"
+  }
+}

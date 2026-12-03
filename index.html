@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduFlex — Portal Académico Institucional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-input: #ffffff;
+      --bg-hover: #f1f5f9;
+      --border-color: #e2e8f0;
+      --border-focus: #2563eb;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-primary: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-light: #eff6ff;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --success-text: #15803d;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #b91c1c;
+      --warning-bg: #fefce8;
+      --warning-border: #fef08a;
+      --warning-text: #a16207;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+    /* --- BARRA SUPERIOR ENCABEZADO --- */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 30px;
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+
+    .brand-container { display: flex; align-items: center; gap: 12px; }
+
+    .brand-logo {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background-color: var(--accent-primary);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: #ffffff; font-size: 1.2rem;
+    }
+
+    .brand-text h1 { font-size: 1.25rem; font-weight: 700; color: #ffffff; letter-spacing: -0.02em; }
+    .brand-text p { font-size: 0.8rem; color: #94a3b8; }
+
+    .header-right { display: flex; align-items: center; gap: 16px; }
+
+    .status-badge {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; font-weight: 500; color: #e2e8f0;
+      background: #334155; padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .status-dot { width: 8px; height: 8px; background-color: #94a3b8; border-radius: 50%; flex-shrink: 0; }
+    .status-dot.connected { background-color: #22c55e; }
+    .status-dot.disconnected { background-color: #ef4444; }
+
+    .user-badge {
+      background: #334155; padding: 6px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; color: #cbd5e1;
+    }
+
+    .btn-logout {
+      background-color: #ef4444; color: white; border: none; padding: 6px 14px;
+      border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-logout:hover { background-color: #dc2626; }
+
+    /* --- PESTAÑAS Y NAVEGACIÓN --- */
+    .tabs-nav {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      background: #e2e8f0; padding: 4px;
+      border-radius: var(--radius-md); margin-bottom: 24px;
+      width: fit-content; max-width: 100%;
+    }
+
+    .tab-btn {
+      background: transparent; color: var(--text-secondary); border: none;
+      padding: 8px 20px; border-radius: var(--radius-sm);
+      font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active { background: #ffffff; color: var(--accent-primary); box-shadow: var(--shadow-card); }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* --- CARDS Y FORMULARIOS --- */
+    .card {
+      background-color: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); }
+    .card-title { font-size: 1.05rem; font-weight: 600; color: var(--text-primary); }
+
+    .form-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .form-group { flex: 1; min-width: 200px; }
+
+    label {
+      display: block; margin-bottom: 6px; color: var(--text-secondary);
+      font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em;
+    }
+
+    input, select {
+      width: 100%; padding: 10px 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color); background-color: var(--bg-input);
+      color: var(--text-primary); font-family: inherit; font-size: 0.9rem; transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus { outline: none; border-color: var(--border-focus); box-shadow: 0 0 0 3px var(--accent-light); }
+
+    .btn-primary {
+      background-color: var(--accent-primary); color: #ffffff; border: none;
+      padding: 10px 20px; border-radius: var(--radius-sm); font-weight: 600;
+      font-size: 0.9rem; cursor: pointer; transition: background-color 0.2s ease; width: 100%; font-family: inherit;
+    }
+
+    .btn-primary:hover { background-color: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; width: auto; }
+
+    .info-box {
+      background-color: var(--accent-light); border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--accent-primary); padding: 14px 18px;
+      border-radius: var(--radius-sm); margin: 16px 0; font-size: 0.88rem; color: var(--text-secondary);
+    }
+
+    .alert { margin-top: 14px; padding: 12px 16px; border-radius: var(--radius-sm); font-size: 0.88rem; font-weight: 500; }
+    .alert-success { background-color: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-text); }
+    .alert-error { background-color: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger-text); }
+
+    /* --- TARJETAS DE MÉTRICAS DE ALERTA TEMPRANA --- */
+    .kpi-container {
+      display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
+    }
+
+    .kpi-card {
+      flex: 1; min-width: 180px; padding: 16px; border-radius: var(--radius-md);
+      border: 1px solid var(--border-color); text-align: center; background: #ffffff;
+    }
+
+    .kpi-card.rojo { border-left: 5px solid #ef4444; background: #fef2f2; }
+    .kpi-card.amarillo { border-left: 5px solid #eab308; background: #fefce8; }
+    .kpi-card.verde { border-left: 5px solid #22c55e; background: #f0fdf4; }
+
+    .kpi-value { font-size: 1.8rem; font-weight: 700; margin-top: 4px; }
+    .kpi-label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; }
+
+    /* --- NÓMINA EN ACORDEÓN --- */
+    .accordion-group { border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-bottom: 10px; overflow: hidden; background-color: var(--bg-card); }
+    .accordion-header {
+      padding: 12px 16px; background-color: #ffffff; cursor: pointer; font-weight: 600; font-size: 0.88rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; user-select: none; transition: background-color 0.15s ease;
+    }
+    .accordion-header:hover { background-color: var(--bg-hover); }
+    .letter-tag { background-color: var(--accent-light); color: var(--accent-primary); font-weight: 700; padding: 2px 8px; border-radius: var(--radius-sm); font-size: 0.82rem; margin-right: 8px; }
+    .count-pill { font-size: 0.78rem; color: var(--text-muted); background: #f1f5f9; padding: 2px 8px; border-radius: 10px; }
+    .accordion-content { padding: 12px; border-top: 1px solid var(--border-color); background-color: #fafafa; overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th { padding: 8px 10px; text-align: left; color: var(--text-muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; border-bottom: 1px solid var(--border-color); background-color: #ffffff; }
+    td { padding: 10px; color: var(--text-secondary); border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background-color: var(--bg-hover); }
+
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
+    .badge-pass { background-color: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
+    .badge-warning { background-color: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); }
+    .badge-fail { background-color: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); }
+    .hidden { display: none !important; }
+    .empty-state { color: var(--text-muted); font-size: 0.88rem; padding: 12px 0; }
+
+    /* --- ESTILOS DE INICIO DE SESIÓN --- */
+    .auth-container {
+      max-width: 450px;
+      margin: 80px auto;
+      padding: 30px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      text-align: center;
+    }
+
+    .auth-header { margin-bottom: 25px; }
+    .auth-header h1 { font-size: 1.8rem; color: #1e293b; margin-bottom: 8px; }
+    .auth-header p { color: #64748b; font-size: 0.95rem; }
+
+    .role-cards { display: flex; gap: 15px; margin-top: 20px; }
+    .role-card {
+      flex: 1; padding: 25px 15px; border: 2px solid #e2e8f0; border-radius: 10px;
+      cursor: pointer; transition: all 0.25s ease; background: #f8fafc;
+    }
+    .role-card:hover { border-color: #2563eb; background: #eff6ff; transform: translateY(-3px); }
+    .role-card h3 { margin-top: 10px; font-size: 1.1rem; color: #1e293b; }
+
+    .form-group-static { text-align: left; margin-bottom: 18px; }
+    .form-group-static label {
+      display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 6px; text-transform: uppercase;
+    }
+    .form-group-static input {
+      width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px;
+      background-color: #f1f5f9; font-size: 1rem; color: #334155; font-weight: 600;
+    }
+
+    .btn-auth {
+      width: 100%; padding: 12px; background-color: #2563eb; color: white; border: none;
+      border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; margin-top: 10px;
+    }
+    .btn-auth:hover { background-color: #1d4ed8; }
+
+    .btn-back-link {
+      background: none; border: none; color: #64748b; font-size: 0.9rem; cursor: pointer;
+      margin-bottom: 15px; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-back-link:hover { color: #1e293b; }
+
+    .hidden-screen { display: none !important; }
+
+    /* --- VENTANA MODAL FLOTANTE --- */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999;
+      animation: fadeInOverlay 0.2s ease-out;
+    }
+
+    @keyframes fadeInOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 90%;
+      max-width: 550px;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      position: relative;
+      animation: slideUpModal 0.25s ease-out;
+    }
+
+    @keyframes slideUpModal {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 18px; right: 20px;
+      background: #f1f5f9; border: none;
+      width: 32px; height: 32px; border-radius: 50%;
+      font-size: 1rem; font-weight: 700; color: #64748b;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .modal-close-btn:hover { background: #e2e8f0; color: #0f172a; }
+  
+    /* --- PANEL DE ACTIVIDAD (MongoDB): visual pastel --- */
+    .mp-panel { border-left: 4px solid #b9dccb; }
+    .mp-grid { display: grid; gap: 14px; margin-bottom: 14px; }
+    .mp-grid.g3 { grid-template-columns: 2fr 1fr 1fr; }
+    .mp-grid.g4 { grid-template-columns: 1.2fr 1.6fr 1fr 1fr; }
+    .mp-grid .form-group { min-width: 0; }
+    @media (max-width: 800px) { .mp-grid.g3, .mp-grid.g4 { grid-template-columns: 1fr; } }
+    .mp-box { background: #f6f9fd; border: 1px solid #e1eaf6; border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 14px; }
+    .mp-box-title { font-size: .78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 10px; }
+    .mp-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mp-toolbar .sp { flex: 1; }
+    .mp-btn { border: 1px solid transparent; border-radius: var(--radius-sm); padding: 8px 14px; font-size: .84rem; font-weight: 600; cursor: pointer; font-family: inherit; transition: filter .15s; }
+    .mp-btn:hover { filter: brightness(.95); }
+    .mp-btn.sm { padding: 4px 10px; font-size: .78rem; }
+    .mp-btn.blue  { background: #e3edfb; color: #1e4a8a; border-color: #c7daf5; }
+    .mp-btn.green { background: #e2f4ea; color: #256a45; border-color: #c3e6d1; }
+    .mp-btn.amber { background: #fdf1d6; color: #8a5a12; border-color: #f3dfae; }
+    .mp-btn.rose  { background: #fce6e6; color: #a23c3c; border-color: #f3c9c9; }
+    .mp-btn.gray  { background: #eef1f5; color: #475569; border-color: #dbe1e8; }
+    .mp-section { margin-top: 18px; }
+    .mp-section h4 { font-size: .86rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mp-table-wrap { border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow-x: auto; background: #fff; }
+    .mp-table th.num, .mp-table td.num { text-align: right; }
+    .mp-table td { vertical-align: middle; }
+    .mp-score { font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .mp-meta { font-size: .76rem; color: var(--text-muted); }
+    .mp-actions { display: flex; gap: 6px; justify-content: flex-end; white-space: nowrap; }
+    .mp-chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .73rem; font-weight: 600; margin: 2px 4px 2px 0; background: #e8eef9; color: #34508a; border: 1px solid #d3def3; }
+    .mp-chip.ok   { background: #e2f4ea; color: #2f6f4a; border-color: #c3e6d1; }
+    .mp-chip.warn { background: #fdf1d6; color: #8a5a12; border-color: #f3dfae; }
+    .mp-chip.mod  { background: #efe9fb; color: #5b4a8f; border-color: #dcd1f3; }
+    .mp-chip.soft { background: #f1f5f9; color: #475569; border-color: #e2e8f0; font-weight: 500; }
+    .mp-table tr.mp-row-changed td { background: #fff8e6; }
+    .mp-table tr.mp-row-changed td:first-child { box-shadow: inset 3px 0 0 #f0c36d; }
+  </style>
+</head>
+<body>
+
+<!-- PANTALLA 1: SELECCIÓN DE PERFIL -->
+<div id="screen-role-selection" class="auth-container">
+  <div class="auth-header">
+    <h1>EduFlex Cloud</h1>
+    <p>Selecciona tu perfil para ingresar</p>
+  </div>
+  <div class="role-cards">
+    <div class="role-card" onclick="selectRole('docente')">
+      <div style="font-size: 32px;">👨‍🏫</div>
+      <h3>Docente</h3>
+    </div>
+    <div class="role-card" onclick="selectRole('estudiante')">
+      <div style="font-size: 32px;">🎓</div>
+      <h3>Estudiante</h3>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA 2: INICIO DE SESIÓN ESTÁTICO -->
+<div id="screen-login" class="auth-container hidden-screen">
+  <button class="btn-back-link" onclick="resetToRoles()">← Volver a perfiles</button>
+  <div class="auth-header">
+    <h1 id="login-title">Inicio de Sesión</h1>
+    <p>Credenciales de prueba del sistema</p>
+  </div>
+  <form onsubmit="handleLoginSubmit(event)">
+    <div class="form-group-static">
+      <label>NOMBRE / USUARIO</label>
+      <input type="text" id="login-user" readonly>
+    </div>
+    <div class="form-group-static">
+      <label>CLAVE</label>
+      <input type="password" id="login-pass" value="********" readonly>
+    </div>
+    <button type="submit" class="btn-auth">Ingresar a EduFlex</button>
+  </form>
+</div>
+
+<!-- PANTALLA 3: APLICACIÓN PRINCIPAL -->
+<div id="app-main-content" class="hidden-screen">
+
+  <header class="app-header">
+    <div class="brand-container">
+      <div class="brand-logo">E</div>
+      <div class="brand-text">
+        <h1>EduFlex</h1>
+        <p>Sistema de Gestión Académica</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="status-badge" id="estadoConexion">
+        <span class="status-dot" id="indicadorConexion"></span>
+        <span id="textoConexion">Conectando con Oracle Cloud...</span>
+      </div>
+      <span id="user-badge" class="user-badge"></span>
+      <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <div class="tabs-nav">
+      <button type="button" class="tab-btn active" id="btnTabProfesor" onclick="cambiarPestana('profesor')">Vista Docente</button>
+      <button type="button" class="tab-btn" id="btnTabEstudiante" onclick="cambiarPestana('estudiante')">Portal Estudiante</button>
+    </div>
+
+    <!-- PESTAÑA 1: DOCENTE -->
+    <div id="pestanaProfesor" class="tab-content active">
+
+      <!-- PANEL DE ALERTA TEMPRANA Y SEMÁFORO DE RIESGO -->
+      <<div class="card" style="background: #eff6ff; border-color: #bfdbfe;">
+      <div class="card-header" style="border-bottom-color: #dbeafe;">
+        <div class="card-title" style="color: #1d4ed8; display: flex; justify-content: space-between; align-items: center;">
+          <span>Panel de Alerta Temprana (sugerencia IA predictiva)</span>
+          <span style="font-size: 0.75rem; background: #dbeafe; padding: 3px 8px; border-radius: 12px; color: #1e40af;">Análisis en Tiempo Real</span>
+        </div>
+      </div>
+
+        <div class="kpi-container">
+          <div class="kpi-card rojo">
+            <div class="kpi-label" style="color: #991b1b;">Alto Riesgo</div>
+            <div class="kpi-value" id="countRojo" style="color: #dc2626;">0</div>
+          </div>
+          <div class="kpi-card amarillo">
+            <div class="kpi-label" style="color: #854d0e;">Precaución</div>
+            <div class="kpi-value" id="countAmarillo" style="color: #ca8a04;">0</div>
+          </div>
+          <div class="kpi-card verde">
+            <div class="kpi-label" style="color: #166534;">Regular / Óptimo</div>
+            <div class="kpi-value" id="countVerde" style="color: #16a34a;">0</div>
+          </div>
+        </div>
+
+        <details style="cursor: pointer;">
+          <summary style="font-weight: 600; font-size: 0.85rem; color: #1d4ed8;"> 🔍Recomendaciones sugeridas por el sistema</summary>
+          <div id="contenedorTablaAlerta" style="margin-top: 12px; background: white; padding: 10px; border-radius: 8px; border: 1px solid #bfdbfe; max-height: 250px; overflow-y: auto;">
+            <p class="empty-state">Calculando análisis de riesgo con datos de Oracle Cloud...</p>
+          </div>
+        </details>
+      </div>
+
+
+      <!-- PANEL DE ACTIVIDAD DEL ESTUDIANTE (MONGODB TELEMETRÍA) -->
+<div class="card mp-panel">
+  <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+    <div class="card-title">📊 Panel de Actividad del Estudiante</div>
+    <span class="mp-chip ok">MongoDB · eduflex_telemetria</span>
+  </div>
+
+  <div class="mp-grid g3">
+    <div class="form-group">
+      <label for="filtroMongoEstudiante">Estudiante (registrado en Oracle)</label>
+      <select id="filtroMongoEstudiante" onchange="cambiarEstudianteMongo()">
+        <option value="">Cargando estudiantes desde Oracle...</option>
+      </select>
+    </div>
+    <div class="form-group"><label for="fDesde">Desde</label><input type="date" id="fDesde"></div>
+    <div class="form-group"><label for="fHasta">Hasta</label><input type="date" id="fHasta"></div>
+  </div>
+
+  <div class="mp-box">
+    <div class="mp-box-title">Registrar evento</div>
+    <div class="mp-grid g4" style="margin-bottom:12px;">
+      <div class="form-group"><label for="tipoEventoMongo">Tipo de evento</label>
+        <select id="tipoEventoMongo">
+          <option>LOGIN</option><option>VIDEO_VISTO</option><option>INTENTO_EVALUACION</option><option>FORO_PARTICIPACION</option>
+        </select></div>
+      <div class="form-group"><label for="evalMongo">Evaluación (si es intento)</label>
+        <select id="evalMongo" onchange="prefillPuntajeMongo()"><option value="">—</option></select></div>
+      <div class="form-group"><label for="atencionMongo">Puntaje (0-100)</label>
+        <input type="number" id="atencionMongo" min="0" max="100" value="80"></div>
+      <div class="form-group"><label for="fechaEventoMongo">Fecha (opcional)</label>
+        <input type="date" id="fechaEventoMongo"></div>
+    </div>
+    <div class="mp-toolbar"><span class="sp"></span>
+      <button type="button" class="mp-btn blue" onclick="crearEventoMongo()">➕ Registrar evento</button>
+    </div>
+  </div>
+
+  <div class="mp-toolbar">
+    <button type="button" class="mp-btn gray" onclick="cargarEventosMongo()">🔎 Consultar actividad</button>
+    <button type="button" class="mp-btn green" onclick="marcarRevisadosMongo()">✅ Marcar revisados</button>
+    <span class="sp"></span>
+    <button type="button" class="mp-btn rose" onclick="aplicarRetencionMongo()">🗑️ Retención de eventos antiguos</button>
+  </div>
+
+  <div id="notasOracleMongo"></div>
+  <div id="contenedorEventosMongo">
+    <p class="empty-state">Selecciona un estudiante y presiona "Consultar actividad".</p>
+  </div>
+</div>
+
+
+      <!-- Búsqueda Rápida -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔍 Búsqueda de Estudiantes</div>
+        </div>
+        <div class="form-row" style="align-items: flex-end;">
+          <div class="form-group" style="flex: 2;">
+            <label for="buscarProfesor">Nombre, Apellido o ID de Usuario:</label>
+            <input type="text" id="buscarProfesor" placeholder="Ej: Sepúlveda, Trinidad o 244..." onkeydown="if(event.key === 'Enter') filtrarProfesor()">
+          </div>
+          <div class="form-group" style="flex: 1; min-width: 180px;">
+            <button type="button" class="btn-primary" onclick="filtrarProfesor()">🔍 Buscar Estudiante</button>
+          </div>
+        </div>
+        <div id="mensajeProfesor"></div>
+      </div>
+
+      <!-- Nómina General de Alumnos -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 Nómina General de Alumnos</div>
+        </div>
+        <div id="contenedorAcordeonAlumnos">
+          <p class="empty-state">Cargando estudiantes desde Oracle Cloud...</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PESTAÑA 2: ESTUDIANTE -->
+    <div id="pestanaEstudiante" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔑 Consulta de Historial Académico</div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="buscarEstudiante">Ingrese su Nombre o ID de Usuario:</label>
+            <input type="text" id="buscarEstudiante" placeholder="Ej: 244 o Trinidad Sepúlveda" onkeydown="if(event.key === 'Enter') consultarAvanceEstudiante()">
+          </div>
+        </div>
+        <button type="button" class="btn-primary" onclick="consultarAvanceEstudiante()">Consultar Mis Notas</button>
+        <div id="mensajePortalEstudiante"></div>
+      </div>
+
+      <div id="seccionReporteEstudiante" class="card hidden">
+        <div class="card-header">
+          <div class="card-title">📊 Resumen Académico del Alumno</div>
+        </div>
+        <div id="fichaPerfilEstudiante" class="info-box"></div>
+        <div id="contenedorNotasEstudiante"></div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- VENTANA MODAL FLOTANTE -->
+<div id="modalEdicionNotas" class="modal-overlay hidden">
+  <div class="modal-card">
+    <button type="button" class="modal-close-btn" onclick="cerrarModalEdicion()">✕</button>
+    <div class="card-header" style="margin-bottom: 16px;">
+      <div class="card-title" style="font-size: 1.15rem;">✏️ Modificación Directa de Calificación</div>
+    </div>
+
+    <div id="modalInfoAlumno" class="info-box" style="margin-top: 0;"></div>
+
+    <div class="form-group" style="margin-bottom: 16px;">
+      <label for="modalSelectEvaluaciones">Seleccionar Evaluación y Asignatura:</label>
+      <select id="modalSelectEvaluaciones" onchange="actualizarModalPuntajeInput()"></select>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 20px;">
+      <label for="modalNuevoPuntaje">Nuevo Puntaje (0 a 100):</label>
+      <input type="number" id="modalNuevoPuntaje" step="0.1" min="0" max="100">
+    </div>
+
+    <button type="button" id="btnGuardarNotaModal" class="btn-primary" onclick="guardarCambioNotaModal()">💾 Guardar Calificación Actualizada</button>
+    <div id="modalMensajeResultado"></div>
+  </div>
+</div>
+
+<script>
+  const BASE_ORDS_URL = "https://g4c1244a2683bb7-eduflexdb.adb.sa-valparaiso-1.oraclecloudapps.com/ords/admin/";
+  const LIMITE_POR_PAGINA = 500;
+
+  let todosLosEvaluaciones = [];
+  let evaluacionesSeleccionadas = [];
+  let cargandoDatos = false;
+  let guardandoNota = false;
+  let selectedRole = '';
+
+  const PAREJAS_ALFABETICAS = [
+    { label: "A - B", letras: ["A", "B"] }, { label: "C - D", letras: ["C", "D"] },
+    { label: "E - F", letras: ["E", "F"] }, { label: "G - H", letras: ["G", "H"] },
+    { label: "I - J", letras: ["I", "J"] }, { label: "K - L", letras: ["K", "L"] },
+    { label: "M - N", letras: ["M", "N", "Ñ"] }, { label: "O - P", letras: ["O", "P"] },
+    { label: "Q - R", letras: ["Q", "R"] }, { label: "S - T", letras: ["S", "T"] },
+    { label: "U - V", letras: ["U", "V"] }, { label: "W - Z", letras: ["W", "X", "Y", "Z"] }
+  ];
+
+  // --- PERFILES Y SESIÓN ---
+  function selectRole(role) {
+    selectedRole = role;
+    document.getElementById('screen-role-selection').classList.add('hidden-screen');
+    document.getElementById('screen-login').classList.remove('hidden-screen');
+
+    const titleElem = document.getElementById('login-title');
+    const userInput = document.getElementById('login-user');
+
+    if (role === 'docente') {
+      titleElem.innerText = 'Acceso Docente';
+      userInput.value = 'DOCENTE.ADMIN';
+    } else {
+      titleElem.innerText = 'Acceso Estudiante';
+      userInput.value = 'ESTUDIANTE.DEMO';
+    }
+  }
+
+  function resetToRoles() {
+    document.getElementById('screen-login').classList.add('hidden-screen');
+    document.getElementById('screen-role-selection').classList.remove('hidden-screen');
+  }
+
+  async function handleLoginSubmit(event) {
+    event.preventDefault();
+    document.getElementById('screen-login').classList.add('hidden-screen');
+    document.getElementById('app-main-content').classList.remove('hidden-screen');
+
+    const userBadge = document.getElementById('user-badge');
+    if (selectedRole === 'docente') {
+      userBadge.innerText = '👨‍🏫 Docente: ADMIN';
+      cambiarPestana('profesor');
+    } else {
+      userBadge.innerText = '🎓 Estudiante: DEMO';
+      cambiarPestana('estudiante');
+    }
+
+    if (todosLosEvaluaciones.length === 0) {
+      await cargarDatosGenerales();
+    }
+  }
+
+  function logout() {
+    cerrarModalEdicion();
+    document.getElementById('app-main-content').classList.add('hidden-screen');
+    document.getElementById('screen-role-selection').classList.remove('hidden-screen');
+  }
+
+  // --- PESTAÑAS Y UTILIDADES ---
+  function cambiarPestana(tipo) {
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+    document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+
+    if (tipo === "profesor") {
+      document.getElementById("btnTabProfesor").classList.add("active");
+      document.getElementById("pestanaProfesor").classList.add("active");
+    } else {
+      document.getElementById("btnTabEstudiante").classList.add("active");
+      document.getElementById("pestanaEstudiante").classList.add("active");
+    }
+  }
+
+  function obtenerCampo(registro, nombre) {
+    if (!registro) return undefined;
+    if (registro[nombre] !== undefined && registro[nombre] !== null) return registro[nombre];
+    const nombreMayus = nombre.toUpperCase();
+    if (registro[nombreMayus] !== undefined && registro[nombreMayus] !== null) return registro[nombreMayus];
+    const nombreMinus = nombre.toLowerCase();
+    if (registro[nombreMinus] !== undefined && registro[nombreMinus] !== null) return registro[nombreMinus];
+    return undefined;
+  }
+
+  function normalizarTexto(valor) {
+    return String(valor ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+
+  function escaparHTML(valor) {
+    return String(valor ?? "").replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function obtenerApellido(nombreCompleto) {
+    if (!nombreCompleto) return "";
+    const partes = String(nombreCompleto).trim().split(/\s+/);
+    return partes.length > 1 ? partes[partes.length - 1] : partes[0];
+  }
+
+  function obtenerGrupoLetra(apellido) {
+    if (!apellido) return "W - Z";
+    const primeraLetra = normalizarTexto(apellido).charAt(0).toUpperCase();
+    const grupo = PAREJAS_ALFABETICAS.find(g => g.letras.includes(primeraLetra));
+    return grupo ? grupo.label : "W - Z";
+  }
+
+  function formatearPuntaje(valor) {
+    const num = Number(valor);
+    return Number.isFinite(num) ? num.toLocaleString("es-CL", { minimumFractionDigits: 1, maximumFractionDigits: 2 }) : "-";
+  }
+
+  function mostrarEstadoConexion(conectado, texto) {
+    const indicador = document.getElementById("indicadorConexion");
+    const mensaje = document.getElementById("textoConexion");
+    indicador.classList.toggle("connected", conectado);
+    indicador.classList.toggle("disconnected", !conectado);
+    mensaje.textContent = texto;
+  }
+
+  // --- CARGA DE DATOS DESDE ORDS ---
+  async function cargarDatosGenerales() {
+    if (cargandoDatos) return;
+    cargandoDatos = true;
+    const contenedor = document.getElementById("contenedorAcordeonAlumnos");
+    contenedor.innerHTML = `<p class="empty-state">Cargando datos académicos desde Oracle Cloud...</p>`;
+
+    try {
+      let todosLosDatos = [];
+      let offset = 0;
+      let hayMasDatos = true;
+
+      while (hayMasDatos) {
+        const url = `${BASE_ORDS_URL}v_evaluaciones_alumno/?limit=${LIMITE_POR_PAGINA}&offset=${offset}&_=${Date.now()}`;
+        const respuesta = await fetch(url, { cache: "no-store", headers: { "Accept": "application/json" } });
+
+        if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status} al consultar Oracle.`);
+        const datos = await respuesta.json();
+
+        if (!Array.isArray(datos.items)) throw new Error("Respuesta no válida de ORDS.");
+        todosLosDatos = todosLosDatos.concat(datos.items);
+        hayMasDatos = datos.hasMore === true && datos.items.length > 0;
+        offset += datos.items.length;
+      }
+
+      todosLosEvaluaciones = todosLosDatos;
+      procesarYRenderizarAlumnos(todosLosEvaluaciones);
+      renderizarPanelAlertaTemprana();
+      poblarSelectorMongo();
+      mostrarEstadoConexion(true, `Oracle Cloud Conectado · ${todosLosEvaluaciones.length} registros`);
+
+    } catch (error) {
+      mostrarEstadoConexion(false, "Error de conexión");
+      contenedor.innerHTML = `<div class="alert alert-error"><strong>Error al cargar datos:</strong><br>${escaparHTML(error.message)}</div>`;
+    } finally {
+      cargandoDatos = false;
+    }
+  }
+
+  // --- CÁLCULO DINÁMICO DEL PANEL DE ALERTA TEMPRANA ---
+  function renderizarPanelAlertaTemprana() {
+    const mapa = {};
+
+    todosLosEvaluaciones.forEach(item => {
+      const idUsuario = obtenerCampo(item, "id_usuario");
+      const nombre = obtenerCampo(item, "nombre_estudiante") || "Estudiante";
+      const puntaje = Number(obtenerCampo(item, "puntaje"));
+      if (idUsuario === undefined || idUsuario === null || !Number.isFinite(puntaje)) return;
+
+      if (!mapa[idUsuario]) {
+        mapa[idUsuario] = { id: idUsuario, nombre, puntajes: [] };
+      }
+      mapa[idUsuario].puntajes.push(puntaje);
+    });
+
+    let cntRojo = 0, cntAmarillo = 0, cntVerde = 0;
+    let filasHTML = "";
+
+    Object.values(mapa).forEach(al => {
+      const prom = al.puntajes.reduce((a, b) => a + b, 0) / al.puntajes.length;
+      let badge = "";
+      let recom = "";
+
+      if (prom < 50) {
+        cntRojo++;
+        badge = '<span class="badge badge-fail">🔴</span>';
+        recom = 'Tutoría obligatoria y nivelación';
+      } else if (prom < 70) {
+        cntAmarillo++;
+        badge = '<span class="badge badge-warning">🟡</span>';
+        recom = 'Monitorear y reforzar contenidos';
+      } else {
+        cntVerde++;
+        badge = '<span class="badge badge-pass">🟢</span>';
+        recom = 'Buen rendimiento académico';
+      }
+
+      filasHTML += `
+          <tr>
+            <td><strong>#${escaparHTML(al.id)}</strong></td>
+            <td>${escaparHTML(al.nombre)}</td>
+            <td><strong>${formatearPuntaje(prom)} pts</strong></td>
+            <td>${badge}</td>
+            <td><small>${recom}</small></td>
+            <td><button type="button" class="btn-primary btn-sm" onclick="seleccionarParaEditar('${escaparHTML(al.id)}')">Gestionar</button></td>
+          </tr>`;
+    });
+
+    document.getElementById("countRojo").innerText = cntRojo;
+    document.getElementById("countAmarillo").innerText = cntAmarillo;
+    document.getElementById("countVerde").innerText = cntVerde;
+
+    document.getElementById("contenedorTablaAlerta").innerHTML = `
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Estudiante</th><th>Promedio</th><th>Semáforo</th><th>Recomendación Sistema</th><th>Acción</th></tr>
+          </thead>
+          <tbody>${filasHTML}</tbody>
+        </table>`;
+  }
+
+  function procesarYRenderizarAlumnos(listaEvaluaciones, estaFiltrando = false) {
+    const mapa = {};
+
+    listaEvaluaciones.forEach(item => {
+      const idUsuario = obtenerCampo(item, "id_usuario");
+      const nombreCompleto = obtenerCampo(item, "nombre_estudiante") || "";
+
+      if (idUsuario === undefined || idUsuario === null) return;
+      const clave = String(idUsuario);
+
+      if (!mapa[clave]) {
+        mapa[clave] = {
+          id: idUsuario,
+          nombreCompleto,
+          apellido: obtenerApellido(nombreCompleto),
+          email: obtenerCampo(item, "email") || "-",
+          evaluaciones: []
+        };
+      }
+      mapa[clave].evaluaciones.push(item);
+    });
+
+    const listaAlumnos = Object.values(mapa);
+    listaAlumnos.sort((a, b) => a.apellido.localeCompare(b.apellido, "es", { sensitivity: "base" }));
+
+    const gruposAgrupados = {};
+    PAREJAS_ALFABETICAS.forEach(g => gruposAgrupados[g.label] = []);
+
+    listaAlumnos.forEach(alumno => {
+      const grupo = obtenerGrupoLetra(alumno.apellido);
+      if (gruposAgrupados[grupo]) gruposAgrupados[grupo].push(alumno);
+      else gruposAgrupados["W - Z"].push(alumno);
+    });
+
+    const contenedor = document.getElementById("contenedorAcordeonAlumnos");
+    let htmlAcordeon = "";
+
+    if (listaAlumnos.length === 0) {
+      contenedor.innerHTML = `<p class="empty-state">No se encontraron estudiantes registrados.</p>`;
+      return;
+    }
+
+    PAREJAS_ALFABETICAS.forEach(grupo => {
+      const alumnosGrupo = gruposAgrupados[grupo.label] || [];
+      const tieneAlumnos = alumnosGrupo.length > 0;
+
+      htmlAcordeon += `
+          <details class="accordion-group">
+            <summary class="accordion-header">
+              <div><span class="letter-tag">${escaparHTML(grupo.label)}</span><span>Apellidos con ${escaparHTML(grupo.label)}</span></div>
+              <span class="count-pill">${alumnosGrupo.length} alumnos</span>
+            </summary>
+            <div class="accordion-content">`;
+
+      if (!tieneAlumnos) {
+        htmlAcordeon += `<p class="empty-state">No hay registros en este rango.</p>`;
+      } else {
+        htmlAcordeon += `
+            <table>
+              <thead><tr><th>ID</th><th>Estudiante</th><th>Email</th><th>Evaluaciones</th><th>Acción</th></tr></thead>
+              <tbody>`;
+
+        alumnosGrupo.forEach(al => {
+          htmlAcordeon += `
+              <tr>
+                <td><strong>#${escaparHTML(al.id)}</strong></td>
+                <td>${escaparHTML(al.nombreCompleto)}</td>
+                <td>${escaparHTML(al.email)}</td>
+                <td>${al.evaluaciones.length} intentos</td>
+                <td><button type="button" class="btn-primary btn-sm" onclick="seleccionarParaEditar('${escaparHTML(al.id)}')">Gestionar</button></td>
+              </tr>`;
+        });
+        htmlAcordeon += `</tbody></table>`;
+      }
+      htmlAcordeon += `</div></details>`;
+    });
+
+    contenedor.innerHTML = htmlAcordeon;
+  }
+
+  function filtrarProfesor() {
+    const valor = normalizarTexto(document.getElementById("buscarProfesor").value);
+    const divMensaje = document.getElementById("mensajeProfesor");
+    divMensaje.innerHTML = "";
+
+    if (valor === "") {
+      procesarYRenderizarAlumnos(todosLosEvaluaciones, false);
+      return;
+    }
+
+    const filtrados = todosLosEvaluaciones.filter(registro => {
+      const idUsuario = obtenerCampo(registro, "id_usuario");
+      const nombre = normalizarTexto(obtenerCampo(registro, "nombre_estudiante"));
+      return (idUsuario !== undefined && String(idUsuario).toLowerCase() === valor) || nombre.includes(valor);
+    });
+
+    procesarYRenderizarAlumnos(filtrados, true);
+
+    if (filtrados.length > 0) {
+      seleccionarParaEditar(obtenerCampo(filtrados[0], "id_usuario"));
+    } else {
+      divMensaje.innerHTML = `<div class="alert alert-error">No se encontraron estudiantes asociados al criterio.</div>`;
+    }
+  }
+
+  function seleccionarParaEditar(idUsuario) {
+    document.querySelectorAll("#contenedorAcordeonAlumnos details").forEach(det => {
+      det.removeAttribute("open");
+    });
+
+    evaluacionesSeleccionadas = todosLosEvaluaciones.filter(r => String(obtenerCampo(r, "id_usuario")) === String(idUsuario));
+
+    if (evaluacionesSeleccionadas.length === 0) return;
+
+    evaluacionesSeleccionadas.sort((a, b) => {
+      const cursoA = String(obtenerCampo(a, "nombre_curso") || "");
+      const cursoB = String(obtenerCampo(b, "nombre_curso") || "");
+      const compCurso = cursoA.localeCompare(cursoB, "es", { sensitivity: "base" });
+      if (compCurso !== 0) return compCurso;
+      return String(obtenerCampo(a, "nombre_evaluacion") || "").localeCompare(String(obtenerCampo(b, "nombre_evaluacion") || ""), "es", { sensitivity: "base" });
+    });
+
+    const primerReg = evaluacionesSeleccionadas[0];
+    document.getElementById("modalInfoAlumno").innerHTML = `
+        <p><strong>👤 Estudiante:</strong> ${escaparHTML(obtenerCampo(primerReg, "nombre_estudiante"))} (ID Usuario: ${escaparHTML(idUsuario)})</p>
+        <p><strong>📧 Correo Electrónico:</strong> ${escaparHTML(obtenerCampo(primerReg, "email"))}</p>`;
+
+    const select = document.getElementById("modalSelectEvaluaciones");
+    let opcionesHTML = "";
+
+    evaluacionesSeleccionadas.forEach(registro => {
+      const idIntento = obtenerCampo(registro, "id_intento");
+      const puntaje = obtenerCampo(registro, "puntaje");
+      const curso = obtenerCampo(registro, "nombre_curso") || "Curso General";
+      const evalNombre = obtenerCampo(registro, "nombre_evaluacion") || "Evaluación";
+
+      opcionesHTML += `
+          <option value="${escaparHTML(idIntento)}">
+            [${escaparHTML(curso)}] ${escaparHTML(evalNombre)} — ${escaparHTML(formatearPuntaje(puntaje))} pts
+          </option>`;
+    });
+
+    select.innerHTML = opcionesHTML;
+    actualizarModalPuntajeInput();
+    document.getElementById("modalMensajeResultado").innerHTML = "";
+
+    document.getElementById("modalEdicionNotas").classList.remove("hidden");
+  }
+
+  function actualizarModalPuntajeInput() {
+    const valorSel = document.getElementById("modalSelectEvaluaciones").value;
+    const registro = evaluacionesSeleccionadas.find(item => String(obtenerCampo(item, "id_intento")) === String(valorSel));
+    if (registro) {
+      document.getElementById("modalNuevoPuntaje").value = obtenerCampo(registro, "puntaje") ?? "";
+    }
+  }
+
+  function cerrarModalEdicion() {
+    document.getElementById("modalEdicionNotas").classList.add("hidden");
+  }
+
+  function refrescarVistasTrasGuardar(idUsuario, idIntento) {
+    evaluacionesSeleccionadas = todosLosEvaluaciones.filter(r => String(obtenerCampo(r, "id_usuario")) === String(idUsuario));
+    const sel = document.getElementById("modalSelectEvaluaciones");
+    sel.innerHTML = evaluacionesSeleccionadas.map(r =>
+      `<option value="${escaparHTML(obtenerCampo(r, "id_intento"))}">[${escaparHTML(obtenerCampo(r, "nombre_curso") || "Curso General")}] ${escaparHTML(obtenerCampo(r, "nombre_evaluacion") || "Evaluación")} — ${escaparHTML(formatearPuntaje(obtenerCampo(r, "puntaje")))} pts</option>`).join("");
+    sel.value = String(idIntento);
+    actualizarModalPuntajeInput();
+    const busq = document.getElementById("buscarEstudiante");
+    if (busq && busq.value) consultarAvanceEstudiante();
+    mpCambios.intentos.add(String(idIntento));
+    poblarEvalMongo();
+    if (document.getElementById("filtroMongoEstudiante").value) cargarEventosMongo(); else mostrarNotasMongo();
+  }
+  async function guardarCambioNotaModal() {
+    if (guardandoNota) return;
+    const idUsuario = obtenerCampo(evaluacionesSeleccionadas[0], "id_usuario");
+    const idIntento = Number(document.getElementById("modalSelectEvaluaciones").value);
+    const nuevoPuntaje = Number(document.getElementById("modalNuevoPuntaje").value);
+    const divMensaje = document.getElementById("modalMensajeResultado");
+    const botonGuardar = document.getElementById("btnGuardarNotaModal");
+
+    if (isNaN(nuevoPuntaje) || nuevoPuntaje < 0 || nuevoPuntaje > 100) {
+      divMensaje.innerHTML = `<div class="alert alert-error">Ingresa un puntaje válido entre 0 y 100.</div>`;
+      return;
+    }
+
+    guardandoNota = true;
+    botonGuardar.disabled = true;
+    divMensaje.innerHTML = `<p style="color: var(--text-muted); padding-top: 10px;">Guardando calificación en Oracle Cloud...</p>`;
+
+    try {
+      const respuesta = await fetch(`${BASE_ORDS_URL}eval/actualizar`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ id_intento: idIntento, puntaje: nuevoPuntaje })
+      });
+
+      if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}: Error al guardar nota.`);
+
+      await cargarDatosGenerales();
+      const estado = nuevoPuntaje >= 60 ? "APROBADO" : "REPROBADO";
+      divMensaje.innerHTML = `
+          <div class="alert alert-success">
+            <strong>✅ Calificación actualizada.</strong><br>
+            Intento #${escaparHTML(idIntento)} fijado en ${escaparHTML(formatearPuntaje(nuevoPuntaje))} puntos (${estado}).<br>
+            <small>Trigger TRG_AUDITORIA_NOTAS_FILA registró el evento en LOG_NOTAS.</small>
+          </div>`;
+
+      refrescarVistasTrasGuardar(idUsuario, idIntento);
+    } catch (error) {
+      divMensaje.innerHTML = `<div class="alert alert-error"><strong>Error al guardar:</strong> ${escaparHTML(error.message)}</div>`;
+    } finally {
+      guardandoNota = false;
+      botonGuardar.disabled = false;
+    }
+  }
+
+  // --- PORTAL ESTUDIANTE ---
+  function consultarAvanceEstudiante() {
+    const valor = normalizarTexto(document.getElementById("buscarEstudiante").value);
+    const divMensaje = document.getElementById("mensajePortalEstudiante");
+    const seccionReporte = document.getElementById("seccionReporteEstudiante");
+
+    if (valor === "") {
+      divMensaje.innerHTML = `<div class="alert alert-error">Por favor, ingresa tu nombre o ID de usuario.</div>`;
+      seccionReporte.classList.add("hidden");
+      return;
+    }
+
+    const misNotas = todosLosEvaluaciones.filter(registro => {
+      const idUsuario = obtenerCampo(registro, "id_usuario");
+      const nombre = normalizarTexto(obtenerCampo(registro, "nombre_estudiante"));
+      return (idUsuario !== undefined && String(idUsuario).toLowerCase() === valor) || nombre.includes(valor);
+    });
+
+    if (misNotas.length === 0) {
+      divMensaje.innerHTML = `<div class="alert alert-error">No se encontraron registros académicos para esa búsqueda.</div>`;
+      seccionReporte.classList.add("hidden");
+      return;
+    }
+
+    divMensaje.innerHTML = "";
+    const primerReg = misNotas[0];
+    const puntajes = misNotas.map(r => Number(obtenerCampo(r, "puntaje"))).filter(n => Number.isFinite(n));
+    const promedio = puntajes.length > 0 ? (puntajes.reduce((a, b) => a + b, 0) / puntajes.length) : 0;
+    const estadoPromedio = promedio >= 60 ? '<span class="badge badge-pass">APROBADO</span>' : '<span class="badge badge-fail">EN RIESGO</span>';
+
+    document.getElementById("fichaPerfilEstudiante").innerHTML = `
+        <p><strong>🎓 Alumno:</strong> ${escaparHTML(obtenerCampo(primerReg, "nombre_estudiante"))} (ID: ${escaparHTML(obtenerCampo(primerReg, "id_usuario"))})</p>
+        <p><strong>📧 Correo Electrónico:</strong> ${escaparHTML(obtenerCampo(primerReg, "email"))}</p>
+        <p><strong>📈 Promedio General de Plataforma:</strong> <strong>${escaparHTML(formatearPuntaje(promedio))} pts</strong> — ${estadoPromedio}</p>`;
+
+    let tablaHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Asignatura</th>
+              <th>Evaluación</th>
+              <th>Intento</th>
+              <th>Puntaje</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>`;
+
+    misNotas.forEach(item => {
+      const puntaje = Number(obtenerCampo(item, "puntaje"));
+      const badge = puntaje >= 60 ? '<span class="badge badge-pass">APROBADO</span>' : '<span class="badge badge-fail">REPROBADO</span>';
+      tablaHTML += `
+          <tr>
+            <td>${escaparHTML(obtenerCampo(item, "nombre_curso") || "-")}</td>
+            <td>${escaparHTML(obtenerCampo(item, "nombre_evaluacion") || "-")}</td>
+            <td>#${escaparHTML(obtenerCampo(item, "id_intento"))}</td>
+            <td><strong>${escaparHTML(formatearPuntaje(puntaje))}</strong></td>
+            <td>${badge}</td>
+          </tr>`;
+    });
+
+    tablaHTML += `</tbody></table>`;
+    document.getElementById("contenedorNotasEstudiante").innerHTML = tablaHTML;
+    seccionReporte.classList.remove("hidden");
+  }
+
+
+    // --- CONEXIÓN EN VIVO CON MONGODB (PANEL DE ACTIVIDAD DEL ESTUDIANTE) ---
+
+    const MONGO_API_URL = "http://localhost:3000/api/eventos";
+
+    // Estudiantes reales: salen de los datos que ya cargó Oracle (V_EVALUACIONES_ALUMNO)
+    function estudiantesOracle() {
+      const mapa = {};
+      todosLosEvaluaciones.forEach(r => {
+        const id = obtenerCampo(r, "id_usuario");
+        if (id === undefined || id === null) return;
+        if (!mapa[id]) mapa[id] = { id, nombre: obtenerCampo(r, "nombre_estudiante") || "", evals: [] };
+        mapa[id].evals.push(r);
+      });
+      return Object.values(mapa).sort((a, b) =>
+        obtenerApellido(a.nombre).localeCompare(obtenerApellido(b.nombre), "es", { sensitivity: "base" }));
+    }
+    function estudianteSeleccionado() {
+      const id = document.getElementById("filtroMongoEstudiante").value;
+      return estudiantesOracle().find(e => String(e.id) === String(id));
+    }
+    function poblarSelectorMongo() {            // se llama al terminar cargarDatosGenerales()
+      const sel = document.getElementById("filtroMongoEstudiante");
+      const previo = sel.value;
+      sel.innerHTML = '<option value="">— Todos los estudiantes —</option>' +
+        estudiantesOracle().map(e => `<option value="${escaparHTML(e.id)}">#${escaparHTML(e.id)} — ${escaparHTML(e.nombre)}</option>`).join("");
+      sel.value = previo;
+    }
+    function cambiarEstudianteMongo() { mostrarNotasMongo(); poblarEvalMongo(); cargarEventosMongo(); }
+
+     // READ: actividad por estudiante y fecha
+
+    // CREATE: evento de un estudiante real de Oracle
+
+    // UPDATE: marcar revisados
+    async function marcarRevisadosMongo() {
+      const e = estudianteSeleccionado();
+      if (!e) { alert("Selecciona un estudiante de la lista."); return; }
+      await fetch(`${MONGO_API_URL}/revisar/${e.id}`, { method: "PUT" });
+      cargarEventosMongo();
+    }
+
+    // DELETE: política de retención
+    async function aplicarRetencionMongo() {
+      const corte = prompt("Eliminar eventos anteriores a (YYYY-MM-DD):", "2026-08-01");
+      if (!corte) return;
+      const r = await (await fetch(`${MONGO_API_URL}/retencion?antes_de=${corte}`, { method: "DELETE" })).json();
+      alert(r.ok ? `Eliminados: ${r.eliminados}` : r.error);
+      cargarEventosMongo();
+    }
+
+    // UPDATE (updateOne): corregir el puntaje de un evento puntual
+    // ===== Panel Mongo: estado y enlace evento ↔ nota de Oracle =====
+    const mpCambios = { intentos: new Set(), eventos: new Set() };
+    let mpEventosEst = [];   // todos los eventos del estudiante elegido (para enlazarlos con sus notas)
+    let mpUltimos = [];      // eventos que muestra la tabla
+
+    function mpNum(v) { const n = Number(v); return Number.isFinite(n) ? n : null; }
+    function mpFmt(v) { return escaparHTML(formatearPuntaje(v)); }
+
+    // Devuelve la fila de Oracle (evaluación) a la que pertenece un evento, o null
+    function mpIntentoDeEvento(ev, est) {
+      if (!ev || !est) return null;
+      const m = ev.metadatos || {};
+      if (m.id_intento !== undefined && m.id_intento !== null) {
+        const r = est.evals.find(x => String(obtenerCampo(x, "id_intento")) === String(m.id_intento));
+        if (r) return r;
+      }
+      if (m.curso && m.evaluacion)
+        return est.evals.find(x => obtenerCampo(x, "nombre_curso") === m.curso && obtenerCampo(x, "nombre_evaluacion") === m.evaluacion) || null;
+      return null;
+    }
+    function mpDetalle(m) {
+      const ocultos = ["puntaje_oracle", "id_intento"];
+      const par = Object.entries(m || {}).filter(([k]) => !ocultos.includes(k));
+      return par.length ? par.map(([k, v]) => `<span class="mp-chip soft">${escaparHTML(k)}: ${escaparHTML(v)}</span>`).join("") : '<span class="mp-meta">—</span>';
+    }
+
+    function mostrarNotasMongo() {
+      const c = document.getElementById("notasOracleMongo");
+      const e = estudianteSeleccionado();
+      if (!e) { c.innerHTML = ""; return; }
+      const filas = e.evals.map(r => {
+        const idInt = String(obtenerCampo(r, "id_intento"));
+        const pOra = mpNum(obtenerCampo(r, "puntaje"));
+        const evs = mpEventosEst.filter(ev => ev.tipo_evento === "INTENTO_EVALUACION" &&
+          String(obtenerCampo(mpIntentoDeEvento(ev, e), "id_intento")) === idInt);
+        const chips = evs.length ? evs.map(ev => {
+          const pe = mpNum(ev.puntaje_evaluacion ?? ev.metadatos?.puntaje_oracle);
+          const dif = pe !== null && pOra !== null && Math.abs(pe - pOra) > 0.005;
+          return `<span class="mp-chip ${dif ? "warn" : "ok"}" title="${dif ? "El evento tiene un puntaje distinto al de Oracle" : "Coincide con Oracle"}">Evento${pe === null ? "" : " · " + mpFmt(pe)}${ev.fecha_correccion ? " · corregido" : ""}</span>`;
+        }).join("") : '<span class="mp-meta">Sin eventos registrados</span>';
+        const cambiado = mpCambios.intentos.has(idInt);
+        return `<tr class="${cambiado ? "mp-row-changed" : ""}">
+          <td>${escaparHTML(obtenerCampo(r, "nombre_curso") || "-")}</td>
+          <td>${escaparHTML(obtenerCampo(r, "nombre_evaluacion") || "-")}</td>
+          <td class="num"><span class="mp-score">${mpFmt(pOra)}</span>${cambiado ? ' <span class="mp-chip mod">actualizado</span>' : ""}</td>
+          <td>${chips}</td></tr>`;
+      }).join("");
+      c.innerHTML = `<div class="mp-section"><h4>Notas en Oracle de ${escaparHTML(e.nombre)} <span class="mp-chip">#${escaparHTML(e.id)}</span></h4>
+        <div class="mp-table-wrap"><table class="mp-table"><thead><tr><th>Curso</th><th>Evaluación</th><th class="num">Puntaje Oracle</th><th>Actividad registrada (MongoDB)</th></tr></thead><tbody>${filas}</tbody></table></div></div>`;
+    }
+
+    function poblarEvalMongo() {
+      const e = estudianteSeleccionado();
+      document.getElementById("evalMongo").innerHTML = '<option value="">—</option>' + (e ? e.evals.map((r, i) =>
+        `<option value="${i}">[${escaparHTML(obtenerCampo(r, "nombre_curso") || "")}] ${escaparHTML(obtenerCampo(r, "nombre_evaluacion") || "")}</option>`).join("") : "");
+    }
+    function prefillPuntajeMongo() {      // al elegir una evaluación, propone su nota actual de Oracle
+      const e = estudianteSeleccionado();
+      const i = document.getElementById("evalMongo").value;
+      if (!e || i === "") return;
+      const v = mpNum(obtenerCampo(e.evals[Number(i)], "puntaje"));
+      if (v !== null) document.getElementById("atencionMongo").value = v;
+    }
+
+    // READ: actividad por estudiante y fecha
+    async function cargarEventosMongo() {
+      const contenedor = document.getElementById("contenedorEventosMongo");
+      const idEst = document.getElementById("filtroMongoEstudiante").value;
+      const desde = document.getElementById("fDesde").value;
+      const hasta = document.getElementById("fHasta").value;
+      const url = (extra) => {
+        const p = new URLSearchParams();
+        if (idEst) p.set("id_estudiante", idEst);
+        Object.entries(extra).forEach(([k, v]) => { if (v) p.set(k, v); });
+        return `${MONGO_API_URL}?${p.toString()}`;
+      };
+      const pedir = async (u) => (await fetch(u, { cache: "no-store" })).json();
+      try {
+        const data = await pedir(url({ desde, hasta }));
+        mpEventosEst = idEst ? ((desde || hasta) ? await pedir(url({})) : data) : [];
+        mpUltimos = Array.isArray(data) ? data : [];
+        mostrarNotasMongo();
+        if (mpUltimos.length === 0) {
+          contenedor.innerHTML = `<div class="mp-section"><p class="empty-state">No hay eventos de telemetría para este filtro.</p></div>`; return;
+        }
+        const est = estudianteSeleccionado();
+        const filas = mpUltimos.map(ev => {
+          const pr = ev.puntaje_evaluacion ?? ev.metadatos?.puntaje_oracle ?? ev.puntaje_atencion ?? 0;
+          const vinc = mpIntentoDeEvento(ev, est);
+          const mod = ev.fecha_correccion || mpCambios.eventos.has(String(ev._id));
+          const idq = escaparHTML(ev._id);
+          return `<tr class="${mod ? "mp-row-changed" : ""}">
+            ${idEst ? "" : `<td><strong>${escaparHTML(ev.estudiante ? ev.estudiante.nombre_completo : "-")}</strong><div class="mp-meta">#${escaparHTML(ev.estudiante ? ev.estudiante.id_estudiante : "")}</div></td>`}
+            <td><strong>${escaparHTML(ev.tipo_evento)}</strong>${vinc ? `<div class="mp-meta">Enlazado a Oracle · ${escaparHTML(obtenerCampo(vinc, "nombre_evaluacion") || "")}</div>` : ""}</td>
+            <td>${escaparHTML(new Date(ev.fecha_hora).toLocaleString("es-CL"))}</td>
+            <td>${mpDetalle(ev.metadatos)}</td>
+            <td class="num"><span class="mp-score">${mpFmt(pr)}</span>${mod ? ' <span class="mp-chip mod">corregido</span>' : ""}</td>
+            <td>${ev.revisado ? '<span class="mp-chip ok">Revisado</span>' : '<span class="mp-chip warn">Pendiente</span>'}</td>
+            <td><div class="mp-actions">
+              <button type="button" class="mp-btn amber sm" onclick="corregirEvaluacionMongo('${idq}', ${Number(pr)})">Corregir</button>
+              <button type="button" class="mp-btn rose sm" onclick="eliminarEventoMongo('${idq}')">Eliminar</button></div></td></tr>`;
+        }).join("");
+        contenedor.innerHTML = `<div class="mp-section"><h4>Actividad registrada <span class="mp-chip">${mpUltimos.length} eventos</span></h4>
+          <div class="mp-table-wrap"><table class="mp-table"><thead><tr>${idEst ? "" : "<th>Estudiante</th>"}<th>Tipo de evento</th><th>Fecha</th><th>Detalle</th><th class="num">Puntaje</th><th>Estado</th><th></th></tr></thead><tbody>${filas}</tbody></table></div></div>`;
+      } catch (err) {
+        contenedor.innerHTML = `<div class="alert alert-error">No se pudo conectar a la API de MongoDB (localhost:3000).</div>`;
+      }
+    }
+
+    // CREATE: evento de un estudiante real de Oracle
+    async function crearEventoMongo() {
+      const e = estudianteSeleccionado();
+      if (!e) { alert("Selecciona un estudiante de la lista."); return; }
+      const tipo = document.getElementById("tipoEventoMongo").value;
+      const puntaje = Number(document.getElementById("atencionMongo").value);
+      if (!Number.isFinite(puntaje) || puntaje < 0 || puntaje > 100) { alert("Ingresa un puntaje entre 0 y 100."); return; }
+      let metadatos;
+      if (tipo === "INTENTO_EVALUACION") {
+        const i = document.getElementById("evalMongo").value;
+        if (i === "") { alert("Selecciona la evaluación del estudiante."); return; }
+        const r = e.evals[Number(i)];
+        metadatos = { curso: obtenerCampo(r, "nombre_curso"), evaluacion: obtenerCampo(r, "nombre_evaluacion"),
+                      id_intento: Number(obtenerCampo(r, "id_intento")), puntaje_oracle: Number(obtenerCampo(r, "puntaje")) };
+      } else if (tipo === "VIDEO_VISTO") metadatos = { recurso: "Clase en video", minutos_vistos: 10, completado: false };
+      else if (tipo === "FORO_PARTICIPACION") metadatos = { hilo: "Foro del curso", palabras: 40 };
+      else metadatos = { modulo: "Acceso" };
+      const fecha = document.getElementById("fechaEventoMongo").value;
+      const resp = await fetch(MONGO_API_URL, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          tipo_evento: tipo,
+          puntaje_evaluacion: puntaje,
+          estudiante: { id_estudiante: Number(e.id), nombre_completo: e.nombre },      // ← datos de Oracle
+          contexto_tecnico: { ip_anonimizada: "190.20.0.0", tipo_dispositivo: /Mobi/i.test(navigator.userAgent) ? "Mobile" : "Desktop" },
+          metadatos, etiquetas: [tipo.toLowerCase()],
+          ...(fecha ? { fecha_hora: fecha + "T12:00:00Z" } : {})
+        })
+      });
+      if (!resp.ok) { alert("Error al crear el evento."); return; }
+      await cargarEventosMongo();
+    }
+
+    // UPDATE (updateOne): corregir el puntaje de un evento.
+    // Si el evento está enlazado a una evaluación, la nota se actualiza también en Oracle (fuente oficial).
+    async function corregirEvaluacionMongo(id, actual) {
+      const v = prompt("Nuevo puntaje de la evaluación (0-100):", actual);
+      if (v === null) return;
+      const nuevo = Number(v);
+      if (v.trim() === "" || !Number.isFinite(nuevo) || nuevo < 0 || nuevo > 100) { alert("Ingresa un puntaje válido entre 0 y 100."); return; }
+      const est = estudianteSeleccionado();
+      const ev = mpUltimos.find(x => String(x._id) === String(id));
+      const fila = mpIntentoDeEvento(ev, est);
+      try {
+        if (fila) {
+          const idIntento = Number(obtenerCampo(fila, "id_intento"));
+          const ro = await fetch(`${BASE_ORDS_URL}eval/actualizar`, {
+            method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ id_intento: idIntento, puntaje: nuevo })
+          });
+          if (!ro.ok) throw new Error(`Oracle respondió HTTP ${ro.status}: la nota no se modificó.`);
+          mpCambios.intentos.add(String(idIntento));
+        }
+        const resp = await fetch(`${MONGO_API_URL}/${id}`, {
+          method: "PUT", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ puntaje_evaluacion: nuevo })
+        });
+        let r = {};
+        try { r = await resp.json(); } catch (e2) {}
+        if (!resp.ok || !r.ok) throw new Error((r.error || "Error al actualizar") + " (HTTP " + resp.status + "). ¿Reiniciaste node server.js?");
+        mpCambios.eventos.add(String(id));
+        if (fila) await cargarDatosGenerales();
+        poblarEvalMongo();
+        await cargarEventosMongo();
+        const busq = document.getElementById("buscarEstudiante");
+        if (busq && busq.value) consultarAvanceEstudiante();
+      } catch (err) { alert(err.message); }
+    }
+
+
+    // DELETE (deleteOne): eliminar un evento puntual
+    async function eliminarEventoMongo(id) {
+      if (!confirm("¿Eliminar este evento?")) return;
+      const r = await (await fetch(`${MONGO_API_URL}/${id}`, { method: "DELETE" })).json();
+      if (!r.ok) alert(r.error);
+      cargarEventosMongo();
+    }
+
+</script>
+</body>
+</html>
